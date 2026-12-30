@@ -14,12 +14,11 @@ services:
     container_name: skillnest-v3-db
     environment:
       MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: skillneste
+      MYSQL_DATABASE: skillnest
     volumes:
       - skillnest_v3_db:/var/lib/mysql
       - ./sql/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
       - ./sql/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql
-      - ./sql:/docker-entrypoint-initdb.d
 
 volumes:
   skillnest_v3_db:
