@@ -62,11 +62,11 @@ INSERT INTO users (name, email, password, role) VALUES
 ('Admin SkillNest',  'admin@skillnest.test', '$2y$10$abcdefghijklmnopqrstuuJ2fQ0lJ9uJ9uJ9uJ9uJ9uJ9uJ9uJ9uJ9u', 'admin');
 
 -- Lessons
-INSERT INTO lessons (course_id, title, position, duration_minutes) VALUES
-(1, 'Introduction', 1, 15),
-(1, 'Premiers pas', 2, 30),
-(2, 'Les bases', 1, 20),
-(2, 'Mise en pratique', 2, 45);
+-- INSERT INTO lessons (course_id, title, position, duration_minutes) VALUES
+-- (1, 'Introduction', 1, 15),
+-- (1, 'Premiers pas', 2, 30),
+-- (2, 'Les bases', 1, 20),
+-- (2, 'Mise en pratique', 2, 45);
 
 -- Enrollments
 INSERT INTO enrollments (user_id, course_id, progress) VALUES
@@ -75,5 +75,5 @@ INSERT INTO enrollments (user_id, course_id, progress) VALUES
 (2, 1, 100);
 
 SELECT COUNT(*) AS nb_users FROM users;
-SELECT COUNT(*) AS nb_lessons FROM lessons;
+-- SELECT COUNT(*) AS nb_lessons FROM lessons;
 SELECT COUNT(*) AS nb_enrollments FROM enrollments;

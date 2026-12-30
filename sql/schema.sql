@@ -49,18 +49,18 @@ CREATE TABLE users (
     CONSTRAINT uq_users_email UNIQUE (email)
 );
 
-CREATE TABLE lessons (
-    id                INT AUTO_INCREMENT PRIMARY KEY,
-    course_id         INT NOT NULL,
-    title             VARCHAR(150) NOT NULL,
-    position          INT NOT NULL,
-    duration_minutes  INT NOT NULL,
-    CONSTRAINT chk_lessons_position CHECK (position > 0),
-    CONSTRAINT chk_lessons_duration CHECK (duration_minutes > 0),
-    CONSTRAINT uq_lessons_course_position UNIQUE (course_id, position),
-    CONSTRAINT fk_lessons_course FOREIGN KEY (course_id)
-        REFERENCES courses (id) ON DELETE CASCADE
-);
+-- CREATE TABLE lessons (
+--     id                INT AUTO_INCREMENT PRIMARY KEY,
+--     course_id         INT NOT NULL,
+--     title             VARCHAR(150) NOT NULL,
+--     position          INT NOT NULL,
+--     duration_minutes  INT NOT NULL,
+--     CONSTRAINT chk_lessons_position CHECK (position > 0),
+--     CONSTRAINT chk_lessons_duration CHECK (duration_minutes > 0),
+--     CONSTRAINT uq_lessons_course_position UNIQUE (course_id, position),
+--     CONSTRAINT fk_lessons_course FOREIGN KEY (course_id)
+--         REFERENCES courses (id) ON DELETE CASCADE
+-- );
 
 CREATE TABLE enrollments (
     id           INT AUTO_INCREMENT PRIMARY KEY,

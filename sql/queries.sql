@@ -13,11 +13,11 @@ ORDER BY cat.nom, c.titre;
 -- 2) Inner join sur deux tables : leçons d'un cours donné
 -- ===========================================================
 
-SELECT l.id, l.title, l.position, l.duration_minutes
-FROM lessons l
-INNER JOIN courses c ON l.course_id = c.id
-WHERE c.id = 1
-ORDER BY l.position;
+-- SELECT l.id, l.title, l.position, l.duration_minutes
+-- FROM lessons l
+-- INNER JOIN courses c ON l.course_id = c.id
+-- WHERE c.id = 1
+-- ORDER BY l.position;
 
 -- =========================================================
 -- 3) INNER JOIN sur 3 tables : inscriptions avec apprenant + cours
@@ -34,11 +34,11 @@ ORDER BY e.enrolled_at DESC;
 -- 4) LEFT JOIN : les cours qui n'ont AUCUNE leçon
 -- =========================================================
 
-SELECT c.id, c.titre
-FROM courses c
-LEFT JOIN lessons l ON l.course_id = c.id
-WHERE l.id IS NULL
-ORDER BY c.id;
+-- SELECT c.id, c.titre
+-- FROM courses c
+-- LEFT JOIN lessons l ON l.course_id = c.id
+-- WHERE l.id IS NULL
+-- ORDER BY c.id;
 
 -- =========================================================
 -- 5) LEFT JOIN : les apprenants qui n'ont AUCUNE inscription
@@ -75,24 +75,24 @@ ORDER BY nb_cours DESC;
 -- 8) GROUP BY : nombre de leçons et durée totale par cours
 -- =========================================================
 
-SELECT c.id, c.titre,
-       COUNT(l.id) AS nb_lecons,
-       COALESCE(SUM(l.duration_minutes), 0) AS duree_totale_min
-FROM courses c
-LEFT JOIN lessons l ON l.course_id = c.id
-GROUP BY c.id, c.titre
-ORDER BY nb_lecons DESC;
+-- SELECT c.id, c.titre,
+--        COUNT(l.id) AS nb_lecons,
+--        COALESCE(SUM(l.duration_minutes), 0) AS duree_totale_min
+-- FROM courses c
+-- LEFT JOIN lessons l ON l.course_id = c.id
+-- GROUP BY c.id, c.titre
+-- ORDER BY nb_lecons DESC;
 
 -- =========================================================
 -- 9) GROUP BY + HAVING : cours qui ont au moins 2 leçons
 -- =========================================================
 
-SELECT c.id, c.titre, COUNT(l.id) AS nb_lecons
-FROM courses c
-INNER JOIN lessons l ON l.course_id = c.id
-GROUP BY c.id, c.titre
-HAVING COUNT(l.id) >= 2
-ORDER BY nb_lecons DESC;
+-- SELECT c.id, c.titre, COUNT(l.id) AS nb_lecons
+-- FROM courses c
+-- INNER JOIN lessons l ON l.course_id = c.id
+-- GROUP BY c.id, c.titre
+-- HAVING COUNT(l.id) >= 2
+-- ORDER BY nb_lecons DESC;
 
 -- =========================================================
 -- 10) GROUP BY : nombre d'inscrits et progression moyenne par cours
